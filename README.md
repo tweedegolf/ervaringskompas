@@ -2,9 +2,9 @@
 
 ## Development
 
-Install `node` and `yarn` and run:
+Install `node` and `pnpm` and run:
 
 ```sh
-yarn install
-yarn dev
+pnpm install
+pnpm dev
 ```

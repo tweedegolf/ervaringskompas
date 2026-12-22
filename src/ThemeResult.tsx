@@ -1,9 +1,6 @@
 import { MAX_LEVEL, State } from './usePersistence';
 
 export default function ThemeResult({ state }: { state: State }) {
-  let totalScore = 0;
-  let totalMax = 0;
-
   const results = state.themes.map((theme) => {
     const max = theme.experiences.length * MAX_LEVEL;
     const score = theme.experiences.reduce(
@@ -11,16 +8,17 @@ export default function ThemeResult({ state }: { state: State }) {
       0
     );
 
-    totalScore += score;
-    totalMax += max;
-
     return {
       theme: theme.name,
       color: theme.color,
+      score,
+      max,
       percentage: Math.round((score / max) * 100),
     };
   });
 
+  const totalScore = results.reduce((acc, { score }) => acc + score, 0);
+  const totalMax = results.reduce((acc, { max }) => acc + max, 0);
   const totalPercentage = Math.round((totalScore / totalMax) * 100);
 
   return (

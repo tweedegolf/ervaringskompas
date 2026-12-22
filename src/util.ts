@@ -90,7 +90,7 @@ export function decode(data: State, input: string, skillInput: string, skillMode
     for (const skillCategory of populated.skills) {
       for (const skillGroup of skillCategory.groups) {
         for (const item of skillGroup.items) {
-          let value = parseInt(skillInput[pos], 10);
+          const value = parseInt(skillInput[pos], 10);
           if (value === 1) {
             item.value = false;
           } else if (value === 2) {
